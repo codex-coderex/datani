@@ -1,15 +1,16 @@
 import numpy as np
 
-YIELD = [15000, 20000, 30000, 25000, 15000]      # kg/ha for rain states 1 to 5 - PIDS DP 2020-12
+YIELD = [15000, 20000, 30000, 25000, 15000]      # kg/ha for rain states 1 to 5 (PIDS DP 2020-12)
 AREA = [2, 3, 1.5, 4, 2.5, 3.5, 1, 2, 3]         # PLACEHOLDER: made-up hectares per group
-COST = 1546                                       # peso per ha per day of delay - PIDS DP 2020-12
+COST = 1546                                      # peso per ha per day of delay:
+                                                 # P92,760/ha over 60 days (PIDS DP 2020-12)
 
 
-def mar15(year):                                  # position of March 15 in a year's rain list
+def mar15(year):                                  # usual planting date; 'March' (PIDS DP 2020-09), the 15th is our choice
     return 74 if year % 4 == 0 else 73
 
 
-def jul1(year):                                   # position of July 1
+def jul1(year):                                   # start of typhoon season, July to October peak (PAGASA, Tropical cyclone information)
     return 182 if year % 4 == 0 else 181
 
 

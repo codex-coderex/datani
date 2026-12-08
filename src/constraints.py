@@ -19,10 +19,16 @@ def setup(table, years):
 def score(table, years, rules, S):
     """Returns (F, v). v = 0 means every limit is met."""
     F, Y, T, C = evaluate(table, years, rules, S['cuts'])
-    
+
     g1 = (K * S['Ycal'] - Y) / S['Ycal']          # one value per group
     g2 = T - (S['Tcal'] + TYPHOON)
     g3 = (C - S['B']) / S['B']
     v = np.maximum(g1, 0).sum() + max(g2, 0) + max(g3, 0)
 
     return F, v
+
+
+def for_check(table, years, S):
+    """Limits for check years: same cuts and budget, calendar values from those years."""
+    _, Ycal, Tcal, _ = evaluate(table, years, CALENDAR, S['cuts'])
+    return dict(S, Ycal=Ycal, Tcal=Tcal)

@@ -46,9 +46,9 @@ search, ys = I[:12], years[:12]                   # split 1: search 2001-2012
 S = setup(search, ys)
 
 runs = tune(search, ys, S)
-runs.to_csv(r"results\tune.csv", index=False)
+runs.to_csv(r"results\tune_full.csv", index=False)
 
 summary = summarise(runs)
-summary.to_csv(r"results\tune_summary.csv")
+summary.to_csv(r"results\tune_full_summary.csv")
 print(summary.to_string())
 print("\nbest setting:", {k: int(v) for k, v in zip(KEYS, summary.index[0])})

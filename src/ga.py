@@ -12,6 +12,7 @@ from constraints import score
 ETA_C = 15                # SBX spread: our choice, fixed
 # Mutation spread eta_m is chosen by tuning on split 1 (experiments/tune.py tries 5 and 20).
 
+# Defaults pop=20, pm=4/27, eta_m=5 were chosen by tuning on split 1 (experiments/tune.py).
 
 def r_max(table, years):
     """95th percentile of 14-day rain totals, March to May, search years."""
@@ -44,7 +45,7 @@ def mutate(x, lo, hi, pm, eta_m, rng):
     return x + hit * d * (hi - lo)
 
 
-def run(table, years, S, seed, pop=40, evals=4000, pm=1/27, pc=0.9, only_shift=False, eta_m=5):
+def run(table, years, S, seed, pop=20, evals=4000, pm=4/27, pc=0.9, only_shift=False, eta_m=5):
     """One GA run. Returns the best 27 numbers and their (v, F)."""
     rng = np.random.default_rng(seed)
     lo = np.zeros(27)

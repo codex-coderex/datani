@@ -4,8 +4,10 @@ import numpy as np
 import pandas as pd
 from scipy.stats import wilcoxon, binomtest
 
-CHECK_YEARS_FILE = r"results\imerg_check_years.csv"
-STATS_FILE = r"results\imerg_stats.csv"
+# Set DATASET to "imerg" or "merra" (MERRA-2), matching the runner.py results.
+DATASET = "merra"
+CHECK_YEARS_FILE = rf"results\{DATASET}_check_years.csv"
+STATS_FILE = rf"results\{DATASET}_stats.csv"
 BASELINES = ["calendar", "stagger", "shift"]
 ALPHA = 0.05
 

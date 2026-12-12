@@ -7,13 +7,17 @@ from concurrent.futures import ProcessPoolExecutor
 from itertools import product
 import numpy as np
 import pandas as pd
-from data import load_imerg
+from data import load_imerg, load_merra
 from harvest import evaluate, mar15, plant_day
 from constraints import setup, for_check, score, CALENDAR
 from ga import run, decode
 
-RAIN_FILE = r"data\imerg_raw\imerg_point_2001-2024.csv"
-OUT = "imerg"                                   # prefix of the result files
+# Set DATASET to "imerg" or "merra" (MERRA-2). Use the same setting in stats.py.
+DATASET = "merra"
+RAIN_SOURCES = {
+    "imerg": (load_imerg, r"data\imerg_raw\imerg_point_2001-2024.csv"),
+    "merra": (load_merra, r"data\merra_raw"),
+}
 YEARS = list(range(2001, 2025))
 CHECK_YEARS = [(2013, 2015), (2016, 2018), (2019, 2021), (2022, 2024)]   # search = every year before
 METHODS = ["full", "shift"]                     # full rules, tuned stagger (shift only)
@@ -87,7 +91,8 @@ def score_check_years(I, runs):
 
 
 if __name__ == "__main__":                      # needed on Windows for the workers
-    I = load_imerg(RAIN_FILE, YEARS)
+    load_rain, rain_path = RAIN_SOURCES[DATASET]
+    I = load_rain(rain_path, YEARS)
     jobs = [(split, method, seed, I)
             for split, method, seed in product(range(1, 5), METHODS, SEEDS)]
 
@@ -100,8 +105,8 @@ if __name__ == "__main__":                      # needed on Windows for the work
                   f"check F {row['check_F']:.3f} v {row['check_v']:.3f}", flush=True)
 
     runs = pd.DataFrame(rows)
-    runs.to_csv(rf"results\{OUT}_runs.csv", index=False)
+    runs.to_csv(rf"results\{DATASET}_runs.csv", index=False)
 
     years = score_check_years(I, runs)
-    years.to_csv(rf"results\{OUT}_check_years.csv", index=False)
+    years.to_csv(rf"results\{DATASET}_check_years.csv", index=False)
     print(years.pivot_table(index=["split", "year"], columns="method", values="F").round(3).to_string())
